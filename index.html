@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal de Estudos - Guarda Municipal de Curitiba</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a3a8f 0%, #0d1b4c 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(to right, #1e3c72, #2a5298);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .logo-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .logo {
+            width: 80px;
+            height: 80px;
+            background-color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .logo i {
+            font-size: 2.5rem;
+            color: #1e3c72;
+        }
+        
+        .content {
+            padding: 40px 30px;
+        }
+        
+        .category {
+            margin-bottom: 40px;
+        }
+        
+        .category-title {
+            font-size: 1.8rem;
+            color: #1e3c72;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #2a5298;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .category-title i {
+            margin-right: 15px;
+            color: #2a5298;
+        }
+        
+        .category-controls {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .toggle-studied-btn {
+            background-color: #2a5298;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: background-color 0.3s ease;
+        }
+        
+        .toggle-studied-btn:hover {
+            background-color: #1e3c72;
+        }
+        
+        .links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+        }
+        
+        .link-card {
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            transition: all 0.3s ease;
+            border-left: 5px solid #2a5298;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            position: relative;
+            opacity: 1;
+            transform: scale(1);
+        }
+        
+        .link-card.hidden {
+            display: none;
+        }
+        
+        .link-card.fading {
+            opacity: 0;
+            transform: scale(0.9);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+        
+        .link-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+            border-left-color: #1e3c72;
+            background-color: #f0f5ff;
+        }
+        
+        .link-card h3 {
+            font-size: 1.3rem;
+            color: #1e3c72;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            padding-right: 30px;
+        }
+        
+        .link-card h3 i {
+            margin-right: 12px;
+            font-size: 1.2rem;
+        }
+        
+        .law-number {
+            font-size: 0.9rem;
+            color: #666;
+            font-weight: bold;
+            margin-bottom: 5px;
+            padding: 3px 8px;
+            background-color: #e8f4fc;
+            border-radius: 4px;
+            display: inline-block;
+        }
+        
+        .link-description {
+            color: #555;
+            margin-bottom: 20px;
+            flex-grow: 1;
+            font-size: 0.95rem;
+        }
+        
+        .link-button {
+            display: inline-block;
+            background-color: #2a5298;
+            color: white;
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            font-weight: 600;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            margin-bottom: 10px;
+        }
+        
+        .link-button:hover {
+            background-color: #1e3c72;
+            transform: scale(1.02);
+        }
+        
+        .link-button i {
+            margin-right: 8px;
+        }
+        
+        /* Estilo para o botão de check */
+        .study-check-button {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            font-weight: 600;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .study-check-button:hover {
+            background-color: #218838;
+            transform: scale(1.02);
+        }
+        
+        .study-check-button.checked {
+            background-color: #6c757d;
+        }
+        
+        .study-check-button.checked:hover {
+            background-color: #5a6268;
+        }
+        
+        .link-card.studied {
+            background-color: #f0fff4;
+            border-left-color: #28a745;
+        }
+        
+        .link-card.studied h3 {
+            color: #28a745;
+        }
+        
+        .studied-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: #28a745;
+            color: white;
+            font-size: 0.7rem;
+            padding: 3px 8px;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+        
+        .progress-container {
+            background-color: #e8f4fc;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-left: 5px solid #3498db;
+        }
+        
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .progress-title {
+            color: #2980b9;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        
+        .progress-bar {
+            height: 20px;
+            background-color: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background-color: #2a5298;
+            width: 0%;
+            transition: width 0.5s ease;
+            border-radius: 10px;
+        }
+        
+        .progress-text {
+            text-align: center;
+            font-size: 0.9rem;
+            color: #555;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .control-button {
+            background-color: #6c757d;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: background-color 0.3s ease;
+        }
+        
+        .control-button:hover {
+            background-color: #5a6268;
+        }
+        
+        .control-button.reset {
+            background-color: #dc3545;
+        }
+        
+        .control-button.reset:hover {
+            background-color: #c82333;
+        }
+        
+        .control-button.show-hidden {
+            background-color: #17a2b8;
+        }
+        
+        .control-button.show-hidden:hover {
+            background-color: #138496;
+        }
+        
+        .info-box {
+            background-color: #e8f4fc;
+            border-radius: 10px;
+            padding: 25px;
+            margin-top: 40px;
+            border-left: 5px solid #3498db;
+        }
+        
+        .info-box h3 {
+            color: #2980b9;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .info-box h3 i {
+            margin-right: 10px;
+        }
+        
+        .info-box p {
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 25px;
+            background-color: #f8f9fa;
+            color: #666;
+            border-top: 1px solid #eee;
+            margin-top: 30px;
+        }
+        
+        @media (max-width: 768px) {
+            .links-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .content {
+                padding: 25px 20px;
+            }
+            
+            header {
+                padding: 30px 20px;
+            }
+            
+            .category-title {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .category-controls {
+                width: 100%;
+                justify-content: flex-end;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+            
+            .link-card {
+                padding: 20px;
+            }
+            
+            .category-title {
+                font-size: 1.5rem;
+            }
+            
+            .controls {
+                flex-direction: column;
+            }
+            
+            .control-button {
+                width: 100%;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <div class="logo">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <div>
+                    <h1>Portal de Estudos</h1>
+                    <p class="subtitle">Guarda Municipal do Município de Curitiba</p>
+                </div>
+            </div>
+            <p>Acesso rápido a toda legislação necessária para seu concurso</p>
+        </header>
+        
+        <div class="content">
+            <!-- Controle de Progresso -->
+            <div class="progress-container">
+                <div class="progress-header">
+                    <div class="progress-title">Seu Progresso de Estudos</div>
+                    <div class="controls">
+                        <button class="control-button show-hidden" id="toggleHidden">Mostrar Ocultos</button>
+                        <button class="control-button" id="saveProgress">Salvar Progresso</button>
+                        <button class="control-button reset" id="resetProgress">Limpar Tudo</button>
+                    </div>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="progress-text">
+                    <span id="progressCount">0</span> de <span id="totalCount">0</span> materiais estudados (<span id="progressPercent">0%</span>)
+                </div>
+            </div>
+            
+            <!-- LEGISLAÇÃO FEDERAL -->
+            <div class="category">
+                <h2 class="category-title">
+                    <span><i class="fas fa-book"></i> Legislação Federal</span>
+                    <div class="category-controls">
+                        <button class="toggle-studied-btn" data-category="federal">Ocultar Estudados</button>
+                    </div>
+                </h2>
+                <div class="links-grid">
+                    <div class="link-card" data-id="constituicao" data-category="federal">
+                        <h3><i class="fas fa-gavel"></i> Constituição Federal</h3>
+                        <div class="law-number">1988</div>
+                        <p class="link-description">Constituição da República Federativa do Brasil de 1988, com todas as emendas constitucionais.</p>
+                        <a href="https://gemini.google.com/share/f343073312e3" target="_blank" class="link-button">
+                            <i class="fas fa-external-link-alt"></i> Acessar Constituição
+                        </a>
+                        <button class="study-check-button">
+                            <i class="fas fa-check-circle"></i> Marcar como Estudado
+                        </button>
+                    </div>
+                    
+                    <div class="link-card" data-id="eca" data-category="federal">
+                        <h3><i class="fas fa-child"></i> ECA - Estatuto da Criança e Adolescente</h3>
+                        <div class="law-number">Lei nº 8.069/1990</div>
+                        <p class="link-description">Estatuto da Criança e do Adolescente, essencial para atuação da Guarda Municipal.</p>
+                        <a href="https://gemini.google.com/share/371197eef720" target="_blank" class="link-button">
+                            <i class="fas fa-external-link-alt"></i> Acessar ECA
+                        </a>
+                        <button class="study-check-button">
+                            <i class="fas fa-check-circle"></i> Marcar como Estudado
+                        </button>
+                    </div>
+                    
+                    <div class="link-card" data-id="maria-penha" data-category="federal">
+                        <h3><i class="fas fa-female"></i> Lei Maria da Penha</h3>
+                        <div class="law-number">Lei nº 11.340/2006</div>
+                        <p class="link-description">Lei Maria da Penha, que cria mecanismos para coibir a violência doméstica.</p>
+                        <a href="https://gemini.google.com/share/1ea146fa9832" target="_blank" class="link-button">
+                            <i class="fas fa-external-link-alt"></i> Acessar Lei Maria da Penha
+                        </a>
+                        <button class="study-check-button">
+                            <i class="fas fa-check-circle"></i> Marcar como Estudado
+                        </button>
+                    </div>
+                    
+                    <div class="link-card" data-id="desarmamento" data-category="federal">
+                        <h3><i class="fas fa-gun"></i> Estatuto do Desarmamento</h3>
+                        <div class="law-number">Lei Federal nº 10.826/2003</div>
+                        <p class="link-description">Estatuto do Desarmamento, que disciplina o registro, posse e comercialização de armas.</p>
+                        <a href="https://gemini.google.com/share/d9dca89b3972" target="_blank" class="link-button">
+                            <i class="fas fa-external-link-alt"></i> Acessar Estatuto do Desarmamento
+                        </a>
+                        <button class="study-check-button">
+                            <i class="fas fa-check-circle"></i> Marcar como Estudado
+                        </button>
+                    </div>
+                    
+                    <div class="link-card" data-id="abuso-autoridade" data-category="federal">
+                        <h3><i class="fas fa-user-shield"></i> Lei de Abuso de Autoridade</h3>
+                        <div class="law-number">Lei nº 13.869/2019</div>
+                        <p class="link-description">Legislação que define os crimes de abuso de autoridade e estabelece as responsabilidades dos agentes públicos.</p>
+                        <a href="https://gemini.google.com/share/724c183fbc6c" target="_blank" class="link-button">
+                            <i class="fas fa-external-link-alt"></i> Acessar Lei de Abuso de Autoridade
+                        </a>
+                        <button class="study-check-button">
+                            <i class="fas fa-check-circle"></i> Marcar como Estudado
+                        </button>
+                    </div>
+                    
+                    <div class="link-card" data-id="lei-13675" data-category="federal">
+                        <h3><i class="fas fa-balance-scale"></i> Lei nº 13.675/2018</h3>
+                        <div class="law-number">Lei nº 13.675/2018</div>
+                        <p class="link-description">Lei que dispõe sobre a organização e o funcionamento dos órgãos responsáveis pela segurança pública.</p>
+                        <a href="https://gemini.google.com/share/a9e7d3574220" target="_blank" class="link-button">
+                            <i class="fas fa-external-link-alt"></i> Acessar Lei 13.675/2018
+                        </a>
+                        <button class="study-check-button">
+                            <i class="fas fa-check-circle"></i> Marcar como Estudado
+                        </button>
+                    </div>
+                    
+                    <div class="link-card" data-id="lei-13675-complementar" data-category="federal">
+                        <h3><i class="fas fa-balance-scale"></i> Lei 13.675/2018 - Complementar</h3>
+                        <div class="law-number">Lei nº 13.675/2018</div>
+                        <p class="link-description">Material complementar sobre a Lei nº 13.675/2018 (Sistema Único de Segurança Pública).</p>
+                        <a href="https://gemini.google.com/share/559bbcdd488d" target="_blank" class="link-button">
+                            <i class="fas fa-external-link-alt"></i> Acessar Material Complementar
+                        </a>
+                        <button class="study-check-button">
+                            <i class="fas fa-check-circle"></i> Marcar como Estudado
+                        </button>
+                    </div>
+                    
+                    <div class="link-card" data-id="improbidade" data-category="federal">
+                        <h3><i class="fas fa-scale-balanced"></i> Improbidade Administrativa</h3>
+                        <div class="law-number">Lei nº 8.429/1992</div>
+                        <p class="link-description">Lei de Improbidade Administrativa - normas sobre atos de improbidade na administração pública.</p>
+                        <a href="https://gemini.google.com/share/f2a511b27a3c" target="_blank" class="link-button">
+                            <i class="fas fa-external-link-alt"></i> Acessar Lei Improbidade
+                        </a>
+                        <button class="study-check-button">
+                            <i class="fas fa-check-circle"></i> Marcar como Estudado
+                        </button>
+                    </div>
+                    
+                    <div class="link-card" data-id="sistema-armas" data-category="federal">
+                        <h3><i class="fas fa-gun"></i> Sistema de Armas</h3>
+                        <div class="law-number">Portarias e regulamentos específicos</div>
+                        <p class="link-description">Legislação e regulamentações sobre sistemas de armas utilizados pela segurança pública.</p>
+                        <a href="https://gemini.google.com/share/02e204bca23c" target="_blank" class="link-button">
+                            <i class="fas fa-external-link-alt"></i> Acessar Sistema de Armas
+                        </a>
+                        <button class="study-check-button">
+                            <i class="fas fa-check-circle"></i> Marcar como Estudado
+                        </button>
+                    </div>
+                    
+                    <div class="link-card" data-id="ctb" data-category="federal">
+                        <h3><i class="fas fa-car"></i> Código de Trânsito Brasileiro</h3>
+                        <div class="law-number">Lei Federal nº 9.503/1997</div>
+                        <p class="link-description">Código de Trânsito Brasileiro, essencial para atuação no trânsito.</p>
+                        <a href="https://gemini.google.com/share/4d824f3f7e42" target="_blank" class="link-button">
+                            <i class="fas fa-external-link-alt"></i> Acessar CTB
+                        </a>
+                        <button class="study-check-button">
+                            <i class="fas fa-check-circle"></i> Marcar como Estudado
+                        </button>
+                    </div>
+                    
+                    <div class="link-card" data-id="estatuto-geral" data-category="federal">
+                        <h3><i class="fas fa-shield-alt"></i> Estatuto Geral das Guardas Municipais</h3>
+                        <div class="law-number">Lei Federal nº 13.022/2014</div>
+                        <p class="link-description">Estatuto Geral das Guardas Municipais, que regulamenta as guardas em todo país.</p>
+                        <a href="https://gemini.google.com/share/8e69dd5220af" target="_blank" class="link-button">
+                            <i class="fas fa-external-link-alt"></i> Acessar Estatuto Geral
+                        </a>
+                        <button class="study-check-button">
+                            <i class="fas fa-check-circle"></i> Marcar como Estudado
+                        </button>
+                    </div>
+                    
+                    <div class="link-card" data-id="cpp" data-category="federal">
+                        <h3><i class="fas fa-gavel"></i> Código de Processo Penal</h3>
+                        <div class="law-number">Decreto-Lei nº 3.689/1941</div>
+                        <p class="link-description">Normas processuais penais brasileiras - procedimentos, recursos e processos criminais.</p>
+                        <a href="https://gemini.google.com/share/063cd658e125" target="_blank" class="link-button">
+                            <i class="fas fa-external-link-alt"></i> Acessar CPP
+                        </a>
+                        <button class="study-check-button">
+                            <i class="fas fa-check-circle"></i> Marcar como Estudado
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- LEGISLAÇÃO MUNICIPAL DE CURITIBA -->
+            <div class="category">
+                <h2 class="category-title">
+                    <span><i class="fas fa-city"></i> Legislação Municipal de Curitiba</span>
+                    <div class="category-controls">
+                        <button class="toggle-studied-btn" data-category="municipal">Ocultar Estudados</button>
+                    </div>
+                </h2>
+                <div class="links-grid">
+                    <div class="link-card" data-id="cargo-curitiba" data-category="municipal">
+                        <h3><i class="fas fa-landmark"></i> Cargo de Guarda Municipal - Curitiba</h3>
+                        <div class="law-number">Cargo público municipal</div>
+                        <p class="link-description">Informações específicas sobre o cargo de Guarda Municipal do Município de Curitiba.</p>
+                        <a href="https://gemini.google.com/share/ba9bfa0105b7" target="_blank" class="link-button">
+                            <i class="fas fa-external-link-alt"></i> Acessar Informações do Cargo
+                        </a>
+                        <button class="study-check-button">
+                            <i class="fas fa-check-circle"></i> Marcar como Estudado
+                        </button>
+                    </div>
+                    
+                    <div class="link-card" data-id="decreto-11615" data-category="municipal">
+                        <h3><i class="fas fa-file-contract"></i> Decreto 11615</h3>
+                        <div class="law-number">Decreto Municipal nº 11615</div>
+                        <p class="link-description">Decreto municipal que regulamenta aspectos específicos da atuação da Guarda Municipal de Curitiba.</p>
+                        <a href="https://gemini.google.com/share/78ecf558cc41" target="_blank" class="link-button">
+                            <i class="fas fa-external-link-alt"></i> Acessar Decreto 11615
+                        </a>
+                        <button class="study-check-button">
+                            <i class="fas fa-check-circle"></i> Marcar como Estudado
+                        </button>
+                    </div>
+                    
+                    <div class="link-card" data-id="lei-organica" data-category="municipal">
+                        <h3><i class="fas fa-landmark"></i> Lei Orgânica do Município de Curitiba</h3>
+                        <div class="law-number">Lei Orgânica Municipal</div>
+                        <p class="link-description">Lei Orgânica do Município de Curitiba - constituição municipal com normas fundamentais.</p>
+                        <a href="https://gemini.google.com/share/8f1cbd5bf25b" target="_blank" class="link-button">
+                            <i class="fas fa-external-link-alt"></i> Acessar Lei Orgânica
+                        </a>
+                        <button class="study-check-button">
+                            <i class="fas fa-check-circle"></i> Marcar como Estudado
+                        </button>
+                    </div>
+                    
+                    <div class="link-card" data-id="estatuto-funcionarios" data-category="municipal">
+                        <h3><i class="fas fa-users"></i> Estatuto dos Funcionários Públicos Municipais</h3>
+                        <div class="law-number">Lei Municipal específica</div>
+                        <p class="link-description">Estatuto dos Funcionários Públicos do Município de Curitiba - direitos e deveres dos servidores.</p>
+                        <a href="https://gemini.google.com/share/06df5e80a372" target="_blank" class="link-button">
+                            <i class="fas fa-external-link-alt"></i> Acessar Estatuto
+                        </a>
+                        <button class="study-check-button">
+                            <i class="fas fa-check-circle"></i> Marcar como Estudado
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- LEGISLAÇÃO ESTADUAL -->
+            <div class="category">
+                <h2 class="category-title">
+                    <span><i class="fas fa-flag"></i> Legislação Estadual</span>
+                    <div class="category-controls">
+                        <button class="toggle-studied-btn" data-category="estadual">Ocultar Estudados</button>
+                    </div>
+                </h2>
+                <div class="links-grid">
+                    <div class="link-card" data-id="constituicao-parana" data-category="estadual">
+                        <h3><i class="fas fa-book"></i> Constituição do Estado do Paraná</h3>
+                        <div class="law-number">Constituição Estadual</div>
+                        <p class="link-description">Constituição do Estado do Paraná - normas fundamentais do estado onde atua a Guarda Municipal.</p>
+                        <a href="https://gemini.google.com/share/99e15e36ed69" target="_blank" class="link-button">
+                            <i class="fas fa-external-link-alt"></i> Acessar Constituição Estadual
+                        </a>
+                        <button class="study-check-button">
+                            <i class="fas fa-check-circle"></i> Marcar como Estudado
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- CONHECIMENTOS ESPECÍFICOS -->
+            <div class="category">
+                <h2 class="category-title">
+                    <span><i class="fas fa-brain"></i> Conhecimentos Específicos</span>
+                    <div class="category-controls">
+                        <button class="toggle-studied-btn" data-category="especificos">Ocultar Estudados</button>
+                    </div>
+                </h2>
+                <div class="links-grid">
+                    <div class="link-card" data-id="raciocinio-logico" data-category="especificos">
+                        <h3><i class="fas fa-brain"></i> Raciocínio Lógico</h3>
+                        <div class="law-number">Matéria de concurso</div>
+                        <p class="link-description">Material de estudo para raciocínio lógico, importante para provas de concurso público.</p>
+                        <a href="https://gemini.google.com/share/d1ccd6d1ae17" target="_blank" class="link-button">
+                            <i class="fas fa-external-link-alt"></i> Acessar Raciocínio Lógico
+                        </a>
+                        <button class="study-check-button">
+                            <i class="fas fa-check-circle"></i> Marcar como Estudado
+                        </button>
+                    </div>
+                    
+                    <div class="link-card" data-id="direito-penal" data-category="especificos">
+                        <h3><i class="fas fa-gavel"></i> Direito Penal</h3>
+                        <div class="law-number">Código Penal: Decreto-Lei nº 2.848/1940</div>
+                        <p class="link-description">Material sobre direito penal - crimes, penas, princípios e legislação penal brasileira.</p>
+                        <a href="https://gemini.google.com/share/3cfd251079df" target="_blank" class="link-button">
+                            <i class="fas fa-external-link-alt"></i> Acessar Direito Penal
+                        </a>
+                        <button class="study-check-button">
+                            <i class="fas fa-check-circle"></i> Marcar como Estudado
+                        </button>
+                    </div>
+                    
+                    <div class="link-card" data-id="direitos-deveres" data-category="especificos">
+                        <h3><i class="fas fa-balance-scale"></i> Direitos e Deveres Constitucionais</h3>
+                        <div class="law-number">CF/1988 - Arts. 5º a 17</div>
+                        <p class="link-description">Material sobre direitos e deveres fundamentais previstos na Constituição Federal.</p>
+                        <a href="https://gemini.google.com/share/80e9fbf4b217" target="_blank" class="link-button">
+                            <i class="fas fa-external-link-alt"></i> Acessar Direitos e Deveres
+                        </a>
+                        <button class="study-check-button">
+                            <i class="fas fa-check-circle"></i> Marcar como Estudado
+                        </button>
+                    </div>
+                    
+                    <div class="link-card" data-id="direito-administrativo" data-category="especificos">
+                        <h3><i class="fas fa-landmark"></i> Direito Administrativo</h3>
+                        <div class="law-number">Lei nº 8.112/1990 e outras</div>
+                        <p class="link-description">Material sobre direito administrativo - organização da administração pública, atos administrativos, etc.</p>
+                        <a href="https://gemini.google.com/share/2aab205ca345" target="_blank" class="link-button">
+                            <i class="fas fa-external-link-alt"></i> Acessar Direito Administrativo
+                        </a>
+                        <button class="study-check-button">
+                            <i class="fas fa-check-circle"></i> Marcar como Estudado
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- GEOGRAFIA -->
+            <div class="category">
+                <h2 class="category-title">
+                    <span><i class="fas fa-globe-americas"></i> Geografia</span>
+                    <div class="category-controls">
+                        <button class="toggle-studied-btn" data-category="geografia">Ocultar Estudados</button>
+                    </div>
+                </h2>
+                <div class="links-grid">
+                    <div class="link-card" data-id="geografia-1" data-category="geografia">
+                        <h3><i class="fas fa-map"></i> Geografia - Parte 1</h3>
+                        <div class="law-number">Geografia Geral e do Brasil</div>
+                        <p class="link-description">Material de geografia geral e do Brasil - aspectos físicos, políticos e humanos.</p>
+                        <a href="https://gemini.google.com/share/4689617da407" target="_blank" class="link-button">
+                            <i class="fas fa-external-link-alt"></i> Acessar Geografia 1
+                        </a>
+                        <button class="study-check-button">
+                            <i class="fas fa-check-circle"></i> Marcar como Estudado
+                        </button>
+                    </div>
+                    
+                    <div class="link-card" data-id="geografia-2" data-category="geografia">
+                        <h3><i class="fas fa-map-marked-alt"></i> Geografia - Parte 2</h3>
+                        <div class="law-number">Aspectos Regionais e Urbanos</div>
+                        <p class="link-description">Continuação do material de geografia com foco em aspectos regionais e urbanos.</p>
+                        <a href="https://gemini.google.com/share/8aca36849578" target="_blank" class="link-button">
+                            <i class="fas fa-external-link-alt"></i> Acessar Geografia 2
+                        </a>
+                        <button class="study-check-button">
+                            <i class="fas fa-check-circle"></i> Marcar como Estudado
+                        </button>
+                    </div>
+                    
+                    <div class="link-card" data-id="geografia-3" data-category="geografia">
+                        <h3><i class="fas fa-globe"></i> Geografia - Parte 3</h3>
+                        <div class="law-number">Geografia do Paraná e Curitiba</div>
+                        <p class="link-description">Geografia do Paraná e região de Curitiba - aspectos locais relevantes para o concurso.</p>
+                        <a href="https://gemini.google.com/share/a584ccfe9f7e" target="_blank" class="link-button">
+                            <i class="fas fa-external-link-alt"></i> Acessar Geografia 3
+                        </a>
+                        <button class="study-check-button">
+                            <i class="fas fa-check-circle"></i> Marcar como Estudado
+                        </button>
+                    </div>
+                    
+                    <div class="link-card" data-id="geografia-4" data-category="geografia">
+                        <h3><i class="fas fa-city"></i> Geografia - Parte 4</h3>
+                        <div class="law-number">Geografia Urbana de Curitiba</div>
+                        <p class="link-description">Geografia urbana e aspectos específicos do município de Curitiba.</p>
+                        <a href="https://gemini.google.com/share/d00fb996b1eb" target="_blank" class="link-button">
+                            <i class="fas fa-external-link-alt"></i> Acessar Geografia 4
+                        </a>
+                        <button class="study-check-button">
+                            <i class="fas fa-check-circle"></i> Marcar como Estudado
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="info-box">
+                <h3><i class="fas fa-info-circle"></i> Informações Importantes</h3>
+                <p>Os links acima foram organizados para facilitar seu acesso aos materiais de estudo. Todos abrem em uma nova aba do navegador.</p>
+                <p><strong>Nova funcionalidade:</strong> Ao clicar no botão "Marcar como Estudado", o card desaparece com efeito visual. Use o botão "Mostrar Ocultos" no topo para exibir novamente todos os materiais.</p>
+                <p><strong>Filtro por categoria:</strong> Use os botões "Ocultar Estudados" em cada categoria para esconder apenas os materiais estudados daquela seção.</p>
+                <p><strong>Observação:</strong> Os links fornecidos são do Google Gemini. Para versões oficiais das leis, consulte também:</p>
+                <p>• <strong>Planalto.gov.br</strong> - para leis federais</p>
+                <p>• <strong>Site oficial da Prefeitura de Curitiba</strong> - para legislação municipal</p>
+                <p><strong>Funcionalidade de Marcação:</strong> Use os botões verdes para marcar os materiais que você já estudou. Seu progresso será salvo automaticamente no navegador.</p>
+                <p>Bons estudos para o concurso da Guarda Municipal de Curitiba!</p>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Portal de Estudos - Guarda Municipal de Curitiba</p>
+            <p>Organizado para facilitar sua preparação para o concurso</p>
+            <p><i class="far fa-copyright"></i> 2023 - Material de estudo</p>
+        </footer>
+    </div>
+
+    <script>
+        // Elementos do DOM
+        const studyButtons = document.querySelectorAll('.study-check-button');
+        const linkCards = document.querySelectorAll('.link-card');
+        const progressFill = document.getElementById('progressFill');
+        const progressCount = document.getElementById('progressCount');
+        const totalCount = document.getElementById('totalCount');
+        const progressPercent = document.getElementById('progressPercent');
+        const saveProgressBtn = document.getElementById('saveProgress');
+        const resetProgressBtn = document.getElementById('resetProgress');
+        const toggleHiddenBtn = document.getElementById('toggleHidden');
+        const toggleStudiedBtns = document.querySelectorAll('.toggle-studied-btn');
+        
+        // Estado da aplicação
+        let showingHidden = false;
+        let categoryHiddenState = {
+            federal: false,
+            municipal: false,
+            estadual: false,
+            especificos: false,
+            geografia: false
+        };
+        
+        // Total de materiais
+        const totalMaterials = studyButtons.length;
+        totalCount.textContent = totalMaterials;
+        
+        // Carregar progresso salvo
+        function loadProgress() {
+            let studiedCount = 0;
+            const savedProgress = JSON.parse(localStorage.getItem('studyProgress')) || {};
+            
+            linkCards.forEach(card => {
+                const cardId = card.getAttribute('data-id');
+                const button = card.querySelector('.study-check-button');
+                
+                if (savedProgress[cardId]) {
+                    // Marcar como estudado
+                    button.classList.add('checked');
+                    button.innerHTML = '<i class="fas fa-check-circle"></i> Estudado';
+                    card.classList.add('studied');
+                    studiedCount++;
+                    
+                    // Adicionar badge de estudado
+                    if (!card.querySelector('.studied-badge')) {
+                        const badge = document.createElement('div');
+                        badge.className = 'studied-badge';
+                        badge.textContent = 'Estudado';
+                        card.appendChild(badge);
+                    }
+                }
+            });
+            
+            updateProgress(studiedCount);
+        }
+        
+        // Atualizar barra de progresso
+        function updateProgress(studiedCount) {
+            const percent = totalMaterials > 0 ? Math.round((studiedCount / totalMaterials) * 100) : 0;
+            
+            progressFill.style.width = `${percent}%`;
+            progressCount.textContent = studiedCount;
+            progressPercent.textContent = `${percent}%`;
+        }
+        
+        // Salvar progresso
+        function saveProgress() {
+            const progress = {};
+            
+            linkCards.forEach(card => {
+                const cardId = card.getAttribute('data-id');
+                const button = card.querySelector('.study-check-button');
+                progress[cardId] = button.classList.contains('checked');
+            });
+            
+            localStorage.setItem('studyProgress', JSON.stringify(progress));
+            
+            // Feedback visual
+            const originalText = saveProgressBtn.textContent;
+            saveProgressBtn.textContent = 'Progresso Salvo!';
+            saveProgressBtn.style.backgroundColor = '#28a745';
+            
+            setTimeout(() => {
+                saveProgressBtn.textContent = originalText;
+                saveProgressBtn.style.backgroundColor = '';
+            }, 2000);
+        }
+        
+        // Resetar progresso
+        function resetProgress() {
+            if (confirm('Tem certeza que deseja limpar todo o seu progresso? Esta ação não pode ser desfeita.')) {
+                linkCards.forEach(card => {
+                    const button = card.querySelector('.study-check-button');
+                    button.classList.remove('checked');
+                    button.innerHTML = '<i class="fas fa-check-circle"></i> Marcar como Estudado';
+                    card.classList.remove('studied');
+                    card.classList.remove('hidden');
+                    card.classList.remove('fading');
+                    card.style.display = 'block';
+                    
+                    const badge = card.querySelector('.studied-badge');
+                    if (badge) {
+                        badge.remove();
+                    }
+                });
+                
+                localStorage.removeItem('studyProgress');
+                updateProgress(0);
+                
+                // Feedback visual
+                const originalText = resetProgressBtn.textContent;
+                resetProgressBtn.textContent = 'Progresso Limpo!';
+                
+                setTimeout(() => {
+                    resetProgressBtn.textContent = originalText;
+                }, 2000);
+            }
+        }
+        
+        // Mostrar/ocultar cards escondidos
+        function toggleHiddenCards() {
+            showingHidden = !showingHidden;
+            
+            if (showingHidden) {
+                // Mostrar todos os cards
+                linkCards.forEach(card => {
+                    card.classList.remove('hidden');
+                    card.style.display = 'block';
+                });
+                toggleHiddenBtn.textContent = 'Ocultar Estudados';
+                toggleHiddenBtn.style.backgroundColor = '#dc3545';
+            } else {
+                // Ocultar cards estudados
+                let hiddenCount = 0;
+                linkCards.forEach(card => {
+                    const button = card.querySelector('.study-check-button');
+                    if (button.classList.contains('checked')) {
+                        card.classList.add('hidden');
+                        hiddenCount++;
+                    }
+                });
+                toggleHiddenBtn.textContent = `Mostrar Ocultos (${hiddenCount})`;
+                toggleHiddenBtn.style.backgroundColor = '';
+            }
+        }
+        
+        // Ocultar/mostrar estudados por categoria
+        function toggleCategoryStudied(category) {
+            const categoryCards = document.querySelectorAll(`.link-card[data-category="${category}"]`);
+            const isHidden = categoryHiddenState[category];
+            
+            if (isHidden) {
+                // Mostrar todos os cards da categoria
+                categoryCards.forEach(card => {
+                    card.classList.remove('hidden');
+                    card.style.display = 'block';
+                });
+                categoryHiddenState[category] = false;
+                document.querySelector(`.toggle-studied-btn[data-category="${category}"]`).textContent = 'Ocultar Estudados';
+            } else {
+                // Ocultar cards estudados da categoria
+                let hiddenCount = 0;
+                categoryCards.forEach(card => {
+                    const button = card.querySelector('.study-check-button');
+                    if (button.classList.contains('checked')) {
+                        card.classList.add('hidden');
+                        hiddenCount++;
+                    }
+                });
+                categoryHiddenState[category] = true;
+                const btnText = hiddenCount > 0 ? `Mostrar Estudados (${hiddenCount})` : 'Ocultar Estudados';
+                document.querySelector(`.toggle-studied-btn[data-category="${category}"]`).textContent = btnText;
+            }
+        }
+        
+        // Adicionar eventos aos botões de estudo
+        studyButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const card = this.closest('.link-card');
+                const cardId = card.getAttribute('data-id');
+                const category = card.getAttribute('data-category');
+                
+                if (this.classList.contains('checked')) {
+                    // Desmarcar como estudado
+                    this.classList.remove('checked');
+                    this.innerHTML = '<i class="fas fa-check-circle"></i> Marcar como Estudado';
+                    card.classList.remove('studied');
+                    
+                    // Remover badge de estudado
+                    const badge = card.querySelector('.studied-badge');
+                    if (badge) {
+                        badge.remove();
+                    }
+                } else {
+                    // Marcar como estudado com efeito visual
+                    this.classList.add('checked');
+                    this.innerHTML = '<i class="fas fa-check-circle"></i> Estudado';
+                    card.classList.add('studied');
+                    
+                    // Adicionar badge de estudado
+                    if (!card.querySelector('.studied-badge')) {
+                        const badge = document.createElement('div');
+                        badge.className = 'studied-badge';
+                        badge.textContent = 'Estudado';
+                        card.appendChild(badge);
+                    }
+                    
+                    // Adicionar efeito de fade out e ocultar após 0.5 segundos
+                    card.classList.add('fading');
+                    setTimeout(() => {
+                        card.classList.add('hidden');
+                        card.classList.remove('fading');
+                    }, 500);
+                }
+                
+                // Contar materiais estudados
+                const studiedCount = document.querySelectorAll('.study-check-button.checked').length;
+                updateProgress(studiedCount);
+                
+                // Salvar automaticamente
+                saveProgress();
+                
+                // Atualizar botão da categoria se estiver ocultando estudados
+                if (categoryHiddenState[category]) {
+                    const categoryCards = document.querySelectorAll(`.link-card[data-category="${category}"]`);
+                    const hiddenCards = Array.from(categoryCards).filter(card => 
+                        card.querySelector('.study-check-button.checked')
+                    ).length;
+                    
+                    const btnText = hiddenCards > 0 ? `Mostrar Estudados (${hiddenCards})` : 'Ocultar Estudados';
+                    document.querySelector(`.toggle-studied-btn[data-category="${category}"]`).textContent = btnText;
+                }
+            });
+        });
+        
+        // Adicionar eventos aos botões
+        saveProgressBtn.addEventListener('click', saveProgress);
+        resetProgressBtn.addEventListener('click', resetProgress);
+        toggleHiddenBtn.addEventListener('click', toggleHiddenCards);
+        
+        // Adicionar eventos aos botões de categoria
+        toggleStudiedBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                const category = this.getAttribute('data-category');
+                toggleCategoryStudied(category);
+            });
+        });
+        
+        // Carregar progresso ao iniciar
+        document.addEventListener('DOMContentLoaded', loadProgress);
+    </script>
+</body>
+</html>
